@@ -8,7 +8,9 @@ import {
 import { dummyDateTimeData, dummyShowsData } from "../assets/assets";
 import BlurCircle from "../components/BlurCircle";
 import DateSelect from "../components/DateSelect";
+import Loading from "../components/loading";
 import timeFormat from "../lib/timeFormat";
+import YouMayAlsoLike from "../components/YouMayAlsoLike";
 
 const MovieDetails = () => {
   const { id } = useParams();
@@ -16,17 +18,14 @@ const MovieDetails = () => {
 
   const getShow = async () => {
     const show = dummyShowsData.find((show) => show._id === id);
-    setShow({
-      movie: show,
-      dateTime: dummyDateTimeData,
-    });
+    setShow(show ? { movie: show, dateTime: dummyDateTimeData } : null);
   };
 
   useEffect(() => {
     getShow();
   }, [id]);
 
-  return show ? (
+  return show?.movie?._id === id ? (
     <div className="px-6 md:px-16 lg:px-40 pt-30 md:pt-50">
       <div className="flex flex-col md:flex-row gap-8 max-w-6xl mx-auto">
         <img
@@ -87,9 +86,10 @@ const MovieDetails = () => {
         </div>
       </div>
       <DateSelect dateTime={show.dateTime} id={id} />
+      <YouMayAlsoLike currentMovieId={id} />
     </div>
   ) : (
-    <div>Loading...</div>
+    <Loading />
   );
 };
 
