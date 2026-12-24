@@ -55,8 +55,9 @@ const Dashboard = () => {
   }, []);
 
   return !loading ? (
-    <div className="p-6">
+    <div>
       <Title text1="Admin" text2="Dashboard" />
+      <div className="px-6 pb-6">
       <div className="relative flex flex-wrap gap-4 mt-6">
         <BlurCircle top="-100px" left="0" />
         <div className="flex flex-wrap gap-4 w-full">
@@ -103,6 +104,7 @@ const Dashboard = () => {
             </p>
           </div>
         ))}
+      </div>
       </div>
     </div>
   ) : (
